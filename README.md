@@ -60,8 +60,8 @@ Derive key via PBKDF2 (salt + password)
     ▼
 AES-256-GCM decrypt
     │
-    ├── auth_tag valid   → .env restored ✅
-    └── auth_tag invalid → "Wrong password!" ❌
+    ├── auth_tag valid   → .env restored
+    └── auth_tag invalid → "Wrong password!"
 ```
 
 **The password is never stored anywhere.** The `.env.lock` file only contains the encrypted blob. The crypto itself proves whether the password is correct.
@@ -87,7 +87,7 @@ Reads `.env` from the current directory, prompts for a password (hidden input), 
 $ envlock encrypt
 Enter password:
 Confirm password:
-✅ .env.lock created — commit it safely!
+[OK] .env.lock created — commit it safely!
 ```
 
 - Warns if `.env` is missing or if `.env.lock` already exists (asks before overwriting)
@@ -99,7 +99,7 @@ Reads `.env.lock`, prompts for the password, and restores `.env`.
 ```
 $ envlock decrypt
 Enter password:
-✅ .env restored from .env.lock!
+[OK] .env restored and .env.lock removed!
 ```
 
 - Warns if `.env` already exists (asks before overwriting)
@@ -107,17 +107,8 @@ Enter password:
 
 ## Installation
 
-### Via pip (recommended)
-
 ```bash
-pip install envlock
-```
-
-### Standalone executable (no Python required)
-
-```bash
-# Download from releases
-envlock.exe encrypt
+pip install git+https://github.com/katrate/envlock.git
 ```
 
 ## Workflow for Teams
