@@ -114,7 +114,8 @@ def decrypt():
     with open(ENV_FILE, "wb") as f:
         f.write(plaintext)
 
-    print(f"[OK] {ENV_FILE} restored from {LOCK_FILE}!")
+    os.remove(LOCK_FILE)
+    print(f"[OK] {ENV_FILE} restored and {LOCK_FILE} removed!")
 
 
 def main():
