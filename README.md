@@ -2,6 +2,12 @@
 
 Secure your environment variables so they can be safely committed to Git and shared with your team.
 
+## Installation
+
+```bash
+pip install git+https://github.com/katrate/envlock.git
+```
+
 ## The Problem
 
 `.env` files contain secrets (API keys, DB passwords, tokens) and are always in `.gitignore` — never committed. New team members have to manually copy/paste secrets from a password manager, Slack, or a Notion page. It's slow, error-prone, and un tracked.
@@ -104,12 +110,6 @@ Enter password:
 
 - Warns if `.env` already exists (asks before overwriting)
 - Prints "Wrong password!" if the password doesn't match
-
-## Installation
-
-```bash
-pip install git+https://github.com/katrate/envlock.git
-```
 
 ## Workflow for Teams
 
