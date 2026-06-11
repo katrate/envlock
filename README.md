@@ -152,13 +152,6 @@ oDh3fF7GqZw8QxRtYvBnMpKyLrCtHjUaWmXcVbNgFdSaPz...
 
 This is pure text — **safe to commit**, diff, and review.
 
-## Future Ideas
-
-- [ ] Option 2: `ENVLOCK_PASSWORD` env var for CI/CD
-- [ ] Option 3: `.envlock.key` file for convenience (gitignored)
-- [ ] `envlock rotate` — re-encrypt with a new password
-- [ ] `envlock check` — verify `.env.lock` can be decrypted
-
 ## License
 
 MIT
