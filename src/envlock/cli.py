@@ -1,6 +1,7 @@
 import base64
 import getpass
 import os
+import subprocess
 import sys
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -118,19 +119,68 @@ def decrypt():
     print(f"[OK] {ENV_FILE} restored and {LOCK_FILE} removed!")
 
 
+def uninstall():
+    print("==> Uninstalling envlock...")
+    result = subprocess.run(
+        [sys.executable, "-m", "pip", "uninstall", "envlock", "-y"],
+        capture_output=True, text=True
+    )
+    print(result.stdout)
+    if result.returncode != 0:
+        print(result.stderr)
+        print("[X] Failed to uninstall envlock package.")
+        sys.exit(1)
+
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        SPGP = 0x0002
+        HWND_BROADCAST = 0xFFFF
+        WM_SETTINGCHANGE = 0x001A
+
+        user32 = ctypes.windll.user32
+
+        user_path = (
+            subprocess.run(
+                ["powershell", "-NoProfile", "-Command",
+                 "[Environment]::GetEnvironmentVariable('PATH', 'User')"],
+                capture_output=True, text=True
+            ).stdout.strip()
+        )
+        old_paths = [p.rstrip("\\") for p in user_path.split(";")]
+        new_paths = [p for p in old_paths if "envlock" not in p.lower()]
+        if len(new_paths) != len(old_paths):
+            new_path_str = ";".join(new_paths)
+            subprocess.run(
+                ["powershell", "-NoProfile", "-Command",
+                 f"[Environment]::SetEnvironmentVariable('PATH', '{new_path_str}', 'User')"],
+                capture_output=True
+            )
+            user32.SendMessageTimeoutW(HWND_BROADCAST, WM_SETTINGCHANGE, SPGP, 0, 0, 5000, None)
+            print("[OK] Removed envlock entries from your PATH.")
+        else:
+            print("[OK] No envlock entries found in PATH.")
+
+    print("")
+    print("  OK envlock has been uninstalled.")
+
+
 def main():
     if len(sys.argv) < 2:
-        print("Usage: envlock <encrypt|decrypt>")
+        print("Usage: envlock <encrypt|decrypt|uninstall>")
         sys.exit(1)
 
     command = sys.argv[1].lower()
-    if command == "encrypt":
+    if command in ("encrypt",):
         encrypt()
-    elif command == "decrypt":
+    elif command in ("decrypt",):
         decrypt()
+    elif command in ("-un", "uninstall", "--uninstall"):
+        uninstall()
     else:
         print(f"Unknown command: {command}")
-        print("Usage: envlock <encrypt|decrypt>")
+        print("Usage: envlock <encrypt|decrypt|uninstall>")
         sys.exit(1)
 
 

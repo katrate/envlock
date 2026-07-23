@@ -4,9 +4,34 @@ Secure your environment variables so they can be safely committed to Git and sha
 
 ## Installation
 
+### One-liner (Windows)
+
+```powershell
+# Installs envlock, adds it to your PATH automatically
+irm https://raw.githubusercontent.com/katrate/envlock/master/scripts/install.ps1 | iex
+```
+
+### Manual (any platform)
+
 ```bash
 pip install git+https://github.com/katrate/envlock.git
 ```
+
+## Uninstallation
+
+### One-liner (Windows)
+
+```powershell
+irm https://raw.githubusercontent.com/katrate/envlock/master/scripts/uninstall.ps1 | iex
+```
+
+### Via CLI (any platform)
+
+```bash
+envlock -un
+```
+
+Or after already uninstalling, clean PATH remnants manually by removing any `envlock` entries.
 
 ## The Problem
 
@@ -110,6 +135,21 @@ Enter password:
 
 - Warns if `.env` already exists (asks before overwriting)
 - Prints "Wrong password!" if the password doesn't match
+
+### `envlock -un`
+
+Uninstalls envlock and cleans up PATH entries.
+
+```
+$ envlock -un
+==> Uninstalling envlock...
+Found existing installation: envlock 0.1.0
+Uninstalling envlock-0.1.0:
+  Successfully uninstalled envlock-0.1.0
+[OK] Removed envlock entries from your PATH.
+
+  OK envlock has been uninstalled.
+```
 
 ## Workflow for Teams
 
